@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка CS 1.6</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Админка CS 1.6</h1>
+  <label for="password">Пароль</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="primary">Войти</button>
+  <p class="error" id="login-error" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <header>
+    <div>
+      <h1 id="now">Подключение…</h1>
+      <p id="sub"></p>
+    </div>
+    <button id="logout" type="button">Выйти</button>
+  </header>
+
+  <section>
+    <h2>Режим</h2>
+    <div id="modes" class="modes"></div>
+  </section>
+
+  <section>
+    <h2>Карта</h2>
+    <div id="maps" class="maps"></div>
+  </section>
+
+  <section>
+    <h2>Боты</h2>
+    <form id="bots" class="fields">
+      <label>Добирать до <output id="count-out"></output>
+        <input id="count" type="range" min="0"></label>
+      <label>Сложность
+        <select id="difficulty">
+          <option value="0">Новичок</option><option value="1">Лёгкая</option><option value="2">Средняя</option>
+          <option value="3">Высокая</option><option value="4">Максимальная</option>
+        </select></label>
+      <button>Применить к ботам</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Ротация</h2>
+    <p class="hint">Из этих карт сервер выбирает следующую.</p>
+    <form id="rotation">
+      <div id="rotation-list" class="checks"></div>
+      <button>Сохранить ротацию</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>На сервере</h2>
+    <ul id="players"></ul>
+  </section>
+
+  <footer>
+    <p id="message" role="status"></p>
+    <button id="launch" class="primary" type="button"></button>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

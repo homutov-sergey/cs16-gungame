@@ -1,0 +1,25 @@
+services:
+  cs16:
+    build: .
+    restart: unless-stopped
+    stdin_open: true
+    ports:
+      - "${PUBLIC_PORT:-27015}:27015/udp"
+    expose:
+      - "8080"
+    volumes:
+      - cs16-data:/data
+    environment:
+      SERVER_NAME: ${SERVER_NAME:-GunGame + Bots}
+      SERVER_PASSWORD: ${SERVER_PASSWORD:-}
+      RCON_PASSWORD: ${SERVICE_PASSWORD_RCON:-}
+      ADMIN_PASSWORD: ${SERVICE_PASSWORD_ADMIN:-}
+      MAX_PLAYERS: ${MAX_PLAYERS:-20}
+      START_MAP: ${START_MAP:-de_dust2}
+      BOT_COUNT: ${BOT_COUNT:-10}
+      BOT_DIFFICULTY: ${BOT_DIFFICULTY:-3}
+      GAME_MODE: ${GAME_MODE:-gungame}
+      WARMUP_TIME: ${WARMUP_TIME:-30}
+
+volumes:
+  cs16-data:
