@@ -26,6 +26,7 @@ RUN fetch yapb/yapb 9b9d4b655898744dcef1f3dfb87bcd4b4554b41e yapb \
 RUN fetch d3m37r4/regg 4f9a3f443987cf3ef1d23ae0ac575684f5988d89 regg
 
 COPY config/ /src/config/
+COPY plugins/ /src/plugins/
 COPY assemble.sh /src/
 RUN bash /src/assemble.sh
 
@@ -39,7 +40,7 @@ RUN bash /install-hlds.sh
 # ---------- 3. Итоговый образ ----------
 FROM ubuntu:24.04
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates lib32gcc-s1 lib32stdc++6 lib32z1 python3-minimal libpython3-stdlib tini \
+ && apt-get install -y --no-install-recommends ca-certificates lib32gcc-s1 lib32stdc++6 lib32z1 python3-minimal libpython3-stdlib libarchive-tools tini \
  && rm -rf /var/lib/apt/lists/* \
  && useradd -m steam
 COPY --from=hlds --chown=steam:steam /hlds /hlds
@@ -54,6 +55,6 @@ RUN chmod +x /entrypoint.sh /healthcheck.sh \
 VOLUME /data
 USER steam
 WORKDIR /hlds
-EXPOSE 27015/udp 8080/tcp
+EXPOSE 27015/udp 27015/tcp 8080/tcp
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD ["/healthcheck.sh"]
 ENTRYPOINT ["/usr/bin/tini", "--", "/entrypoint.sh"]

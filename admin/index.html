@@ -24,6 +24,17 @@
     <button id="logout" type="button">Выйти</button>
   </header>
 
+  <div id="safe" class="notice" hidden>
+    <p>Сервер несколько раз упал, поэтому дополнения отключены. Удалите или выключите последнее установленное и включите остальные.</p>
+    <button type="button" id="unsafe">Включить дополнения</button>
+  </div>
+
+  <nav>
+    <button type="button" data-tab="game">Игра</button>
+    <button type="button" data-tab="addons">Дополнения</button>
+  </nav>
+
+  <div id="tab-game" class="tab">
   <section>
     <h2>Режим</h2>
     <div id="modes" class="modes"></div>
@@ -61,6 +72,51 @@
     <h2>На сервере</h2>
     <ul id="players"></ul>
   </section>
+  </div>
+
+  <div id="tab-addons" class="tab" hidden>
+  <section>
+    <h2>Установить</h2>
+    <label id="drop" class="drop">
+      <input id="files" type="file" multiple accept=".zip,.rar,.7z,.bsp,.wad,.res,.amxx,.sma,.mdl,.mp3,.wav,.graph">
+      <strong>Выберите файлы или перетащите их сюда</strong>
+      <span class="hint">Архивы ZIP, RAR, 7z или отдельные файлы: карты .bsp, плагины .amxx и .sma, модели .mdl, музыка .mp3 и .wav. До 300 МБ.</span>
+    </label>
+    <ul id="log" role="status"></ul>
+  </section>
+
+  <section>
+    <h2>Установлено</h2>
+    <ul id="packages" class="rows"></ul>
+  </section>
+
+  <form id="content">
+    <section>
+      <h2>Плагины</h2>
+      <div id="plugins" class="checks"></div>
+    </section>
+    <section>
+      <h2>Скины оружия</h2>
+      <div id="skins" class="skins"></div>
+    </section>
+    <section>
+      <h2>Модели игроков</h2>
+      <p class="hint">Если выбрать несколько, они распределятся между игроками.</p>
+      <div id="models" class="picks"></div>
+    </section>
+    <section>
+      <h2>Музыка</h2>
+      <p class="hint">Из отмеченных играет случайная.</p>
+      <div id="music" class="picks"></div>
+    </section>
+    <section>
+      <h2>Быстрая загрузка</h2>
+      <label for="fastdl" class="hint">IP или домен VPS, с которого игроки скачивают карты и модели. Без него загрузка идёт очень медленно.</label>
+      <div class="fields"><input id="fastdl" type="text" autocomplete="off" spellcheck="false" placeholder="203.0.113.5"></div>
+    </section>
+    <button>Сохранить дополнения</button>
+  </form>
+  </div>
 
   <footer>
     <p id="message" role="status"></p>

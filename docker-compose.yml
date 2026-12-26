@@ -5,6 +5,7 @@ services:
     stdin_open: true
     ports:
       - "${PUBLIC_PORT:-27015}:27015/udp"
+      - "${PUBLIC_PORT:-27015}:27015/tcp"   # быстрая загрузка карт и моделей игроками
     expose:
       - "8080"
     volumes:
@@ -14,6 +15,8 @@ services:
       SERVER_PASSWORD: ${SERVER_PASSWORD:-}
       RCON_PASSWORD: ${SERVICE_PASSWORD_RCON:-}
       ADMIN_PASSWORD: ${SERVICE_PASSWORD_ADMIN:-}
+      PUBLIC_PORT: ${PUBLIC_PORT:-27015}
+      PUBLIC_ADDRESS: ${PUBLIC_ADDRESS:-}
       MAX_PLAYERS: ${MAX_PLAYERS:-20}
       START_MAP: ${START_MAP:-de_dust2}
       BOT_COUNT: ${BOT_COUNT:-10}

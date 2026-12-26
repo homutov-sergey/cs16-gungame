@@ -35,14 +35,17 @@ grep -q server_exec $AX/scripting/regg_controller.sma
 cp -r reapi/reapi/extra/amxmodx/scripting/include/. $AX/scripting/include/
 cp reapi/reapi/version/reapi_version.inc $AX/scripting/include/
 cd $AX/scripting; chmod +x amxxpc
-for p in core balancer controller informer leader map_cleaner notify warmup show_winner mapmanager; do
-  # amxxpc возвращает 0 даже при ошибке, поэтому проверяем вывод
-  log=$(./amxxpc regg_$p.sma -iinclude -o../plugins/regg_$p.amxx 2>&1) || true
+build() { # build ИСХОДНИК ИМЯ: amxxpc возвращает 0 даже при ошибке, поэтому проверяем вывод
+  local log; log=$(./amxxpc "$1" -iinclude -o../plugins/"$2".amxx 2>&1) || true
   echo "$log"
   if grep -qE 'error [0-9]+|Compilation aborted' <<<"$log" || ! grep -q '^Done' <<<"$log"; then
-    echo "regg_$p не скомпилирован" >&2; exit 1
+    echo "$2 не скомпилирован" >&2; exit 1
   fi
+}
+for p in core balancer controller informer leader map_cleaner notify warmup show_winner mapmanager; do
+  build regg_$p.sma regg_$p
 done
+build /src/plugins/admin_content.sma admin_content
 cd /src
 printf '\nregg_mapmanager.amxx\n' >> $AX/configs/plugins-regg.ini
 printf '\nreapi\n' >> $AX/configs/modules.ini
@@ -52,4 +55,5 @@ cp config/maps.txt $CS/default_maps.txt
 printf '\nexec mode.cfg\n' >> $CS/game.cfg                        # game.cfg выполняется перед каждой картой
 cp config/server.cfg $CS/server.cfg
 printf '%s\n' 'linux addons/amxmodx/dlls/amxmodx_mm_i386.so' 'linux addons/yapb/bin/yapb.so' > $CS/addons/metamod/plugins.ini
-rm -rf $AX/scripting
+# Компилятор остаётся: админка собирает им загруженные .sma
+find $AX/scripting -mindepth 1 -maxdepth 1 ! -name include ! -name 'amxxpc*' -exec rm -rf {} +
